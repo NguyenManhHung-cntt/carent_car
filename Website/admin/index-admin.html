@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent Admin</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #e5e6e7;
+        margin: 0;
+        overflow-x: hidden;
+        color: #2a2a2a;
+      }
+
+      /* === SIDEBAR === */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 240px;
+        height: 100vh;
+        background: linear-gradient(180deg, #0e1117 0%, #1a1d24 100%);
+        color: #d3d6dc;
+        padding-top: 30px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .sidebar h4 {
+  position: relative;
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 800;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: transparent;
+  background: linear-gradient(145deg, #c0c0c0, #ffffff, #b30021);
+  background-clip: text;
+-webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+/* 🌟 Khi di chuột vào — phát sáng nhẹ */
+.sidebar h4:hover {
+  text-shadow:
+    0 0 6px rgba(255, 200, 200, 0.4),
+    0 0 12px rgba(255, 255, 255, 0.3),
+    0 0 24px rgba(255, 180, 200, 0.25);
+  transform: scale(1.03);
+  filter: brightness(1.15);
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b7bcc4;
+  padding: 10px 22px;
+  text-decoration: none;
+  border-radius: 10px;
+  margin: 4px 10px;
+  transition: all 0.3s ease;
+  font-weight: 400; /* nhẹ hơn */
+  font-size: 0.9rem; /* nhỏ hơn chút cho tinh tế */
+  letter-spacing: 0.3px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #2b3142;
+  color: #fff;
+  transform: translateX(3px);
+  font-weight: 500; /* chỉ đậm khi hover hoặc active */
+}
+
+
+      /* === MAIN CONTENT === */
+      .content {
+        margin-left: 260px;
+        padding: 30px;
+        min-height: 100vh;
+      }
+
+      /* === TOPBAR === */
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 15px 25px;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 25px;
+      }
+
+      .logout-btn {
+        background: #3c0007;
+        color: #fff;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .logout-btn:hover {
+        background: #5c000b;
+      }
+
+      /* === STATS GRID === */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        position: relative;
+        background: #fff;
+        border-radius: 16px;
+        padding: 25px 30px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 25px rgba(60, 0, 7, 0.25);
+      }
+
+      .stat-card i {
+        font-size: 1.8rem;
+        color: #3c0007;
+        background: rgba(60, 0, 7, 0.1);
+        padding: 10px;
+        border-radius: 10px;
+      }
+
+      .stat-title {
+        color: #6c757d;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .stat-value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #3c0007;
+        margin-top: 5px;
+      }
+
+      .stat-change {
+        font-size: 0.8rem;
+        color: #28a745;
+        font-weight: 500;
+      }
+
+      /* === CHART CARDS === */
+      .chart-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      h6.section-title {
+        color: #3c0007;
+        font-weight: 600;
+        margin-bottom: 15px;
+      }
+
+      /* === PROGRESS WIDGETS === */
+      .progress-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .progress-card {
+        background: #1a1d24;
+        border-radius: 16px;
+        padding: 20px 25px;
+        color: #fff;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .progress-card h5 {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .progress-card p {
+        color: #bbb;
+        font-size: 0.9rem;
+      }
+
+      .circle-progress {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: conic-gradient(
+          #3c0007 var(--progress),
+          rgba(255, 255, 255, 0.1) 0
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        font-weight: 600;
+        font-size: 0.9rem;
+        animation: rotate 6s linear infinite;
+        box-shadow: 0 0 15px rgba(60, 0, 7, 0.4);
+        transition: 0.4s;
+      }
+
+      .progress-card:hover .circle-progress {
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+        animation-play-state: paused;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      canvas.sparkline {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        right: 15px;
+        height: 40px;
+      }
+
+      /* === SCROLLBAR === */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3c0007;
+        border-radius: 4px;
+      }
+/* === ĐỒNG HỒ LẬT FULL MINI === */
+.flipclock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.flip-clock {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+  transform: scale(1.15); /* ✅ tăng kích thước gần full ô mini */
+  transform-origin: center;
+}
+
+.flip-unit {
+  text-align: center;
+}
+
+.flip-card {
+  background: #111;
+  color: #fff;
+  font-size: 2rem; /* ✅ to gấp đôi */
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  min-width: 60px;
+  position: relative;
+}
+
+.flip-card::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.flip-unit span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #bbb;
+  letter-spacing: 1px;
+}
+
+/* Hiệu ứng lật */
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.flip {
+  animation: flip 0.6s ease;
+}
+
+/* Giữ 2 ô cùng hàng */
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* tự co giãn đều nhau */
+  gap: 20px;
+}
+
+    </style>
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h4 class="carent-logo" onclick="window.location.href='index-admin.html'">Carent</h4>
+      
+      <a href="index-admin.html" class="active"><i class="fas fa-gauge"></i> Trung Tâm Admin</a>
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Giá bán</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+       
+    <!-- MAIN CONTENT -->
+    <div class="content">
+      <div class="topbar">
+        <h5>Xin chào, Carent</h5>
+        <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+      </div>
+
+      <!-- === STATS CARDS === -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <i class="fas fa-box"></i>
+            <span class="stat-change">+12%</span>
+          </div>
+          <div class="stat-title mt-2">Tổng sản phẩm</div>
+          <div class="stat-value">150</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="stat-change">+8%</span>
+          </div>
+          <div class="stat-title mt-2">Đơn hàng hôm nay</div>
+          <div class="stat-value">32</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <i class="fas fa-users"></i>
+            <span class="stat-change text-danger">-3%</span>
+          </div>
+          <div class="stat-title mt-2">Khách hàng</div>
+          <div class="stat-value">958</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <i class="fas fa-dollar-sign"></i>
+            <span class="stat-change">+18%</span>
+          </div>
+          <div class="stat-title mt-2">Doanh thu tháng</div>
+          <div class="stat-value">₫4,850,000,000,000</div>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="chart-card">
+            <h6 class="section-title">📈 Doanh thu 6 tháng gần đây</h6>
+            <canvas id="lineChart" height="130"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="chart-card">
+            <h6 class="section-title">📊 Thống kê đơn hàng</h6>
+            <canvas id="barChart" height="130"></canvas>
+          </div>
+        </div>
+      </div>
+<div class="progress-grid">
+  <div class="progress-card flipclock-card">
+    <h5>Đồng Hồ</h5>
+    <p>Giờ Việt Nam</p>
+    <div class="flip-clock" id="flipClock">
+      <div class="flip-unit">
+        <div class="flip-card" id="hours">00</div>
+        <span>HOUR</span>
+      </div>
+      <div class="flip-unit">
+        <div class="flip-card" id="minutes">00</div>
+        <span>MIN</span>
+      </div>
+      <div class="flip-unit">
+        <div class="flip-card" id="seconds">00</div>
+        <span>SEC</span>
+      </div>
+    </div>
+  </div>
+    <script>
+function logout() {
+    window.location.href = "/admin.html"; 
+}
+      const lineCtx = document.getElementById("lineChart").getContext("2d");
+      new Chart(lineCtx, {
+        type: "line",
+        data: {
+          labels: ["Th6", "Th7", "Th8", "Th9", "Th10", "Th11"],
+          datasets: [
+            {
+              label: "Doanh thu (VNĐ)",
+              data: [12, 15, 18, 22, 19.5, 24.5],
+              borderColor: "#3c0007",
+              backgroundColor: "rgba(60, 0, 7, 0.1)",
+              borderWidth: 3,
+              fill: true,
+              tension: 0.4,
+              pointRadius: 4,
+              pointBackgroundColor: "#3c0007",
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { beginAtZero: true, ticks: { color: "#333" } },
+            x: { ticks: { color: "#333" } },
+          },
+          plugins: {
+            legend: { labels: { color: "#3c0007" } },
+          },
+        },
+      });
+      const barCtx = document.getElementById("barChart").getContext("2d");
+      new Chart(barCtx, {
+        type: "bar",
+        data: {
+          labels: ["T2", "T3", "T4", "T5", "T6", "T7"],
+          datasets: [
+            {
+              label: "Đơn hàng",
+              data: [22, 30, 28, 35, 32, 40],
+              backgroundColor: "rgba(60, 0, 7, 0.8)",
+              borderRadius: 8,
+            },
+            {
+              label: "Hủy đơn",
+              data: [2, 3, 4, 3, 5, 4],
+              backgroundColor: "rgba(200, 0, 0, 0.4)",
+              borderRadius: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { beginAtZero: true, ticks: { color: "#333" } },
+            x: { ticks: { color: "#333" } },
+          },
+          plugins: {
+            legend: { labels: { color: "#3c0007" } },
+          },
+        },
+      });
+      function updateClock() {
+        const now = new Date().toLocaleString("en-US", {
+          timeZone: "Asia/Ho_Chi_Minh",
+        });
+        const vnTime = new Date(now);
+
+        const hours = String(vnTime.getHours()).padStart(2, "0");
+        const minutes = String(vnTime.getMinutes()).padStart(2, "0");
+        const seconds = String(vnTime.getSeconds()).padStart(2, "0");
+
+        updateFlip("hours", hours);
+        updateFlip("minutes", minutes);
+        updateFlip("seconds", seconds);
+      }
+
+      function updateFlip(id, newVal) {
+        const el = document.getElementById(id);
+        const current = el.innerText;
+        if (current !== newVal) {
+          el.classList.remove("flip");
+          void el.offsetWidth; 
+          el.classList.add("flip");
+          el.innerText = newVal;
+        }
+      }
+      const style = document.createElement("style");
+      style.innerHTML = `
+    .flip {
+      animation: flip 0.6s ease;
+    }
+    @keyframes flip {
+      0% { transform: rotateX(0deg); }
+      50% { transform: rotateX(90deg); opacity: 0.5; }
+      100% { transform: rotateX(0deg); opacity: 1; }
+    }
+  `;
+      document.head.appendChild(style);
+      setInterval(updateClock, 1000);
+      updateClock();
+    </script>
+  </body>
+</html>

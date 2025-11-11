@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent Admin - Kết quả lọc giá bán</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #1b263b;
+        --accent: #00a8e8;
+        --light-bg: #f5f6fa;
+        --text-dark: #1a1a1a;
+        --text-muted: #6c757d;
+        --card-bg: #ffffff;
+        --border-color: #dee2e6;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--light-bg);
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+      header {
+        background: linear-gradient(135deg, #1b263b, #243447);
+        color: #fff;
+        padding: 24px 0;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        margin-left: 240px;
+      }
+      header h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 600;
+      }
+
+      .layout {
+        display: flex;
+        max-width: 1400px;
+        margin: 30px auto;
+        gap: 16px;
+        margin-left: 240px;
+        position: relative;
+      }
+      .container {
+        flex: 1;
+        background: var(--card-bg);
+        border-radius: 14px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 24px 28px;
+      }
+      .back-btn {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 18px;
+        background: var(--primary);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+      .back-btn:hover {
+        background: var(--accent);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      thead th {
+        background: linear-gradient(135deg, #1b263b, #2d3f54);
+        color: #fff;
+        padding: 14px 10px;
+        font-weight: 500;
+        text-transform: uppercase;
+        border-bottom: 2px solid #1b263b;
+      }
+      tbody tr {
+        transition: background 0.2s ease;
+      }
+      tbody tr:hover {
+        background: #f4f8ff;
+      }
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--border-color);
+        vertical-align: middle;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      td:last-child {
+        font-weight: 600;
+        color: #2c3e50;
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      th:nth-child(1) {
+        width: 28%;
+      }
+      th:nth-child(2) {
+        width: 18%;
+      }
+      th:nth-child(3),
+      th:nth-child(4),
+      th:nth-child(5) {
+        width: 18%;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 240px;
+        height: 100vh;
+        background: linear-gradient(180deg, #0e1117 0%, #1a1d24 100%);
+        color: #d3d6dc;
+        padding-top: 30px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      }
+      .sidebar h4 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-weight: 800;
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: transparent;
+        background: linear-gradient(145deg, #c0c0c0, #fff, #b30021);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        cursor: default;
+      }
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #aab0b9;
+        padding: 10px 22px;
+        text-decoration: none;
+        border-radius: 10px;
+        margin: 4px 10px;
+        transition: 0.3s;
+        font-size: 0.93rem;
+        font-weight: 400;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #2b3142;
+        color: #fff;
+        font-weight: 500;
+        transform: translateX(4px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4 onclick="window.location.href='index-admin.html'">Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html" class="active"
+        ><i class="fas fa-tags"></i> Giá bán</a
+      >
+      <a href="orders.html"><i class="fas fa-receipt"></i> Đơn hàng</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+    <div class="layout">
+      <div class="container">
+        <a href="pricing.html" class="back-btn"
+          ><i class="fas fa-arrow-left"></i> Trở về Giá bán</a
+        >
+        <table>
+          <thead>
+            <tr>
+              <th>Xe</th>
+              <th>Hãng</th>
+              <th>Giá vốn (VNĐ)</th>
+              <th>% Lợi nhuận</th>
+              <th>Giá bán (VNĐ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Audi Q8</td>
+              <td>Audi</td>
+              <td>4.500.000.000 ₫</td>
+              <td>18%</td>
+              <td>5.310.000.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Audi RS Etron</td>
+              <td>Audi</td>
+              <td>7.800.000.000 ₫</td>
+              <td>15%</td>
+              <td>8.970.000.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Audi Sportback</td>
+              <td>Audi</td>
+              <td>6.200.000.000 ₫</td>
+              <td>15%</td>
+              <td>7.130.000.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Lamborghini Sian Roadster</td>
+              <td>Lamborghini</td>
+              <td>22.300.000.000 ₫</td>
+              <td>25%</td>
+              <td>27.875.000.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Lamborghini Urus SE</td>
+              <td>Lamborghini</td>
+              <td>18.600.000.000 ₫</td>
+              <td>22%</td>
+              <td>22.692.000.000 ₫</td>
+            </tr>
+            <tr>
+              <td>Porsche Macan 4S</td>
+              <td>Porsche</td>
+              <td>3.200.000.000 ₫</td>
+              <td>18%</td>
+              <td>3.776.000.000 ₫</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carent Admin - Kết quả phiếu nhập</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        background: #f5f6fa;
+        padding: 30px;
+        color: #1f2937;
+      }
+      h2 {
+        margin-bottom: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 12px;
+      }
+      thead th {
+        background: #e0e7ff;
+        color: #1e3a8a;
+        font-weight: 600;
+        text-align: center;
+        padding: 14px;
+        border-radius: 8px 8px 0 0;
+      }
+      tbody tr {
+        background: #fff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        border-radius: 10px;
+      }
+      tbody tr:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      }
+      td {
+        padding: 12px;
+        text-align: center;
+      }
+      .status-badge {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-block;
+        color: #fff;
+      }
+      .status-complete {
+        background: #10b981;
+      }
+      .status-pending {
+        background: #f59e0b;
+      }
+      .btn-detail {
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+        background: #fbbf24;
+        color: #1f2937;
+        transition: all 0.3s ease;
+      }
+      .btn-detail:hover {
+        background: #f59e0b;
+        transform: translateY(-2px);
+      }
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        z-index: 100;
+      }
+      .modal.active {
+        display: flex;
+      }
+      .modal-content {
+        background: #fff;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 700px;
+        padding: 30px;
+        position: relative;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+      .modal-content table {
+        width: 100%;
+        margin-top: 10px;
+        border-collapse: collapse;
+      }
+      .modal-content table th,
+      .modal-content table td {
+        padding: 8px;
+        border: 1px solid #ddd;
+        text-align: center;
+      }
+      .close-modal {
+        display: inline-block;
+        margin-top: 20px;
+        color: #555;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+      .close-modal:hover {
+        color: #ef4444;
+      }
+      .back-container {
+        margin-bottom: 20px;
+      }
+      .back-container input {
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      .back-container button {
+        padding: 10px 15px;
+        margin-left: 5px;
+        border: none;
+        border-radius: 6px;
+        background: #3b82f6;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .back-container button:hover {
+        background: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Kết quả tìm phiếu nhập:</h2>
+    <p id="searchResult"></p>
+    <div class="back-container">
+      <input
+        type="text"
+        id="goBackInput"
+        placeholder="Nhập mã phiếu để quay về..."
+      />
+      <button onclick="goBack()">Quay lại trang nhập hàng</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Mã phiếu</th>
+          <th>Ngày nhập</th>
+          <th>Tổng tiền</th>
+          <th>Trạng thái</th>
+          <th>Chi tiết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PN001</td>
+          <td>19/06/2025</td>
+          <td>78.900.000.000 VNĐ</td>
+          <td><span class="status-badge status-complete">Hoàn tất</span></td>
+          <td>
+            <button
+              class="btn-detail"
+              onclick="document.getElementById('detailPN001').classList.add('active')"
+            >
+              Xem chi tiết
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>PN005</td>
+          <td>30/08/2025</td>
+          <td>101.060.000.000 VNĐ</td>
+          <td>
+            <span class="status-badge status-pending">Chưa hoàn tất</span>
+          </td>
+          <td>
+            <button
+              class="btn-detail"
+              onclick="document.getElementById('detailPN005').classList.add('active')"
+            >
+              Xem chi tiết
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div id="detailPN001" class="modal">
+      <div class="modal-content">
+        <h3>Chi tiết PN001</h3>
+        <p><strong>Mã phiếu:</strong> PN001</p>
+        <p><strong>Ngày nhập:</strong> 19/06/2025</p>
+        <p><strong>Người nhập:</strong> Trần Lê Minh Nhật</p>
+        <p><strong>Nhà cung cấp:</strong> CarDay</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tên xe</th>
+              <th>Số lượng</th>
+              <th>Giá nhập</th>
+              <th>Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Porsche 911</td>
+              <td>5</td>
+              <td>11.500.000.000</td>
+              <td>57.500.000.000</td>
+            </tr>
+            <tr>
+              <td>Audi Q8</td>
+              <td>5</td>
+              <td>4.500.000.000</td>
+              <td>22.500.000.000</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="#" class="close-modal">Đóng</a>
+      </div>
+    </div>
+    <div id="detailPN005" class="modal">
+      <div class="modal-content">
+        <h3>Chi tiết PN005</h3>
+        <p><strong>Mã phiếu:</strong> PN005</p>
+        <p><strong>Ngày nhập:</strong> 30/08/2025</p>
+        <p><strong>Người nhập:</strong> Nguyễn Đỗ Đạt</p>
+        <p><strong>Nhà cung cấp:</strong> LuxuryCar</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tên xe</th>
+              <th>Số lượng</th>
+              <th>Giá nhập</th>
+              <th>Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Porsche Macan 4S</td>
+              <td>2</td>
+              <td>3.200.000.000</td>
+              <td>6.400.000.000</td>
+            </tr>
+            <tr>
+              <td>McLaren 720S</td>
+              <td>2</td>
+              <td>7.400.000.000</td>
+              <td>14.800.000.000</td>
+            </tr>
+          </tbody>
+        </table>
+        <a href="#" class="close-modal">Đóng</a>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".close-modal").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const modal = btn.closest(".modal");
+          modal.classList.remove("active");
+        });
+      });
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("active");
+        });
+      });
+      const params = new URLSearchParams(window.location.search);
+      const query = params.get("query") || "";
+      document.getElementById("searchResult").innerText = query;
+      function goBack() {
+        window.location.href = "imports.html";
+      }
+    </script>
+  </body>
+</html>

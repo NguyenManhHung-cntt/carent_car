@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kết quả tra cứu đơn hàng | Carent Admin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      /* --- Reset cơ bản --- */
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f0f2f5;
+        margin: 0;
+        color: #222;
+      }
+
+      /* --- Sidebar --- */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 240px;
+        height: 100vh;
+        background: linear-gradient(180deg, #1a1d24, #2b3142);
+        color: #d3d6dc;
+        padding-top: 30px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      }
+      .sidebar h4 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: #fff;
+      }
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #aab0b9;
+        padding: 10px 22px;
+        text-decoration: none;
+        border-radius: 10px;
+        margin: 4px 10px;
+        transition: all 0.3s ease;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #3a3f55;
+        color: #fff;
+        font-weight: 500;
+      }
+
+      /* --- Nội dung chính --- */
+      .content {
+        margin-left: 240px;
+        padding: 25px;
+        min-height: 100vh;
+      }
+      header {
+        background: #fff;
+        padding: 18px 15px;
+        font-size: 22px;
+        font-weight: 600;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      /* --- Khung chứa bảng --- */
+      .container-box {
+        background: #fff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+      }
+
+      /* --- Bảng dữ liệu --- */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 18px;
+        text-align: center;
+      }
+      th {
+        background: #2b3a6b;
+        color: white;
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 6px;
+      }
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #e8edf3;
+        font-size: 15px;
+      }
+      tr:hover {
+        background: #f1f4f8;
+      }
+
+      /* --- Trạng thái đơn hàng --- */
+      .status {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 13px;
+        display: inline-block;
+        min-width: 70px;
+      }
+      .Mới {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .Đã_xử_lý {
+        background: #cfe2ff;
+        color: #004085;
+      }
+      .Đã_giao {
+        background: #d4edda;
+        color: #155724;
+      }
+      .Hủy {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      /* --- Bộ lọc (nếu thêm) --- */
+      .filter-container {
+        display: flex;
+        gap: 20px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+        padding: 15px 20px;
+        background: linear-gradient(135deg, #2b3a6b, #1b2a49);
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .filter-item {
+        display: flex;
+        flex-direction: column;
+      }
+      .filter-item label {
+        font-weight: 600;
+        color: #f1f1f1;
+        margin-bottom: 6px;
+      }
+      .filter-item input,
+      .filter-item select {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #d8dce2;
+        outline: none;
+      }
+
+      /* --- Modal popup --- */
+      #modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        justify-content: center;
+        align-items: center;
+      }
+      #modalBox {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        width: 420px;
+        max-width: 90%;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      }
+      #modalBox h5 {
+        margin-bottom: 15px;
+      }
+      #modalBox .close-btn {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      #modalBox .detail {
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+
+      /* --- Responsive --- */
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 200px;
+        }
+        .content {
+          margin-left: 200px;
+          padding: 15px;
+        }
+      }
+      @media (max-width: 576px) {
+        .sidebar {
+          display: none;
+        }
+        .content {
+          margin-left: 0;
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h4>Carent</h4>
+      <a href="index-admin.html"
+        ><i class="fas fa-gauge"></i> Trung Tâm Admin</a
+      >
+      <a href="users.html"><i class="fas fa-users"></i> Người dùng</a>
+      <a href="categories.html"><i class="fas fa-car"></i> Hãng xe</a>
+      <a href="products.html"><i class="fas fa-boxes-stacked"></i> Sản phẩm</a>
+      <a href="imports.html"><i class="fas fa-truck-loading"></i> Nhập hàng</a>
+      <a href="pricing.html"><i class="fas fa-tags"></i> Giá bán</a>
+      <a href="orders.html" class="active"
+        ><i class="fas fa-receipt"></i> Đơn hàng</a
+      >
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Tồn kho</a>
+    </div>
+    <div class="content">
+      <header>Kết quả tra cứu đơn hàng</header>
+      <div class="container-box">
+        <table class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Ngày đặt</th>
+              <th>Khách hàng</th>
+              <th>Tổng tiền</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>2025-11-01</td>
+              <td>Nguyen Van A</td>
+              <td>22,550,000,000 VNĐ</td>
+              <td><span class="status Mới">Mới</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>2025-11-03</td>
+              <td>Le Van C</td>
+              <td>15,200,000,000 VNĐ</td>
+              <td><span class="status Mới">Mới</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>2025-11-04</td>
+              <td>Pham Thi D</td>
+              <td>9,750,000,000 VNĐ</td>
+              <td><span class="status Đã_giao">Đã giao</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
